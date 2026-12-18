@@ -40,6 +40,7 @@ form.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify(event.target)
     })
+    console.log(response.json())
     if(response.ok){
       console.log('Email has sent...!')
     }
