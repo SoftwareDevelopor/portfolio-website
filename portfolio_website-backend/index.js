@@ -8,31 +8,63 @@ app.use(bodyparser.json());
 
 // Configure CORS to allow your Vercel frontend domain
 const corsOptions = {
-  origin: [
-    "https://portfolio-resume-website-8bt4.onrender.com", // without trailing slash
-    "https://portfolio-resume-website-8bt4.onrender.com/", // with explicit port,
-  ],
-  methods: ['POST'],
-  credentials: true,             // Allow credentials
+  origin: [ process.env.PORTFOLIO_WEBSITE_URL ],
+  methods: ['GET','POST'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 };
-app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cors(corsOptions));
 
 app.get("/", (req, res) => {
-  res.send("Well, Server API is Connected!");
+  const obj={
+    status:true,
+    msg:"Well, Server API is conmected..!",
+    _data:null
+  }
+  res.send(obj);
 });
+
+let dbConnection;
+
+let conectDB=async()=>{
+  if(mongoose.connection.readyState ===1){
+    return;
+  }
+  if(!dbConnection){
+    dbConnection=mongoose.connect(process.env.MONGODBURL,{
+      serverSelectionTimeoutMS: 10000
+    }).catch((error)=>{
+      dbConnection=null
+      throw error
+    })
+  }
+
+  return dbConnection
+}
+
+app.use(async (req,res,next)=> {
+try {
+  await conectDB()
+  next();
+} catch (error) {
+  console.error(error)
+  const obj={
+    status:false,
+    msg:"Database Connection Failed...!"
+  }
+  res.send(obj)
+}  
+})
 
 require("./src/router/contact-router.js")(app);
 
-const mongodb=process.env.MONGODBURL
-app.listen(8000, () => {
-  mongoose
-    .connect(mongodb)
-    .then(() => {
-      console.log("Connected to MongoDB");
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-});
+const port = process.env.PORT
+
+if(require.main == module){
+  app.listen(port,()=>{
+    console.log(`Server is listened on port number ${port}`)
+  })
+}
+
+module.exports = app

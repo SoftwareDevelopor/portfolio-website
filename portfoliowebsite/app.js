@@ -1,5 +1,4 @@
 
-
 let mypdfresume = './document/Saurabh_Kumar_Resume.pdf';
 let downloadBtn = document.querySelector(".downloadbtn");
 if (downloadBtn) {
@@ -33,24 +32,16 @@ const form = document.getElementById("contactForm");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const formData = new FormData(form);
-
   try {
-    const res = await fetch("https://portfolio-website-tvci.onrender.com/api/contact", {
-      method: "POST",
-      body: formData 
-    });
-
-    const contentType = res.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
-      const response = await res.json();
-      console.log("Success:", response);
-    } else {
-      const textResponse = await res.text();
-      console.error("Server returned non-JSON response:", textResponse);
+    let response= await fetch("https://portfolio-website-tvci.onrender.com/api/contact", event.target)
+    if(response.ok){
+      console.log('Email has sent...!')
+    }
+    else{
+      console.log("Email has not sent...!")
     }
   } catch (error) {
-    console.error("Network or parsing error:", error);
+    console.error("Network or parsing error: ", error);
   }
 });
 
