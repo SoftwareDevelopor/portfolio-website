@@ -33,7 +33,13 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   try {
-    let response= await fetch("https://portfolio-website-alpha-seven-81.vercel.app/api/contact", event.target)
+    let response= await fetch("https://portfolio-website-alpha-seven-81.vercel.app/api/contact", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(event.target)
+    })
     if(response.ok){
       console.log('Email has sent...!')
     }
