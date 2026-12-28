@@ -40,17 +40,26 @@ form.addEventListener("submit", async (event) => {
       },
       body: JSON.stringify(event.target)
     })
-    console.log(response.json())
-    if(response.ok){
-      console.log('Email has sent...!')
-    }
-    else{
-      console.log("Email has not sent...!")
-    }
+    let data=await response.json()
+    showToast(data.msg, data.status)
   } catch (error) {
     console.error("Network or parsing error: ", error);
   }
 });
+
+function showToast(message,status){
+  Toastify({
+    text: message,
+    duration: 4000,
+    close:true,
+    gravity:'top',
+    position: 'right',
+    stopOnFocus: true,
+    style:{
+      background : status == true ? 'linear-gradient(to right, #fff4f2, #32CD32)' : 'linear-gradient(to right, #fff4f2, #c8121e )' 
+    }
+  }).showToast()
+}
 
 let split;
 gsap.registerPlugin(SplitText);
