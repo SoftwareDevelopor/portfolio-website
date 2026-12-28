@@ -47,6 +47,9 @@ form.addEventListener("submit", async (event) => {
     })
     let data=await response.json()
     showToast(data.msg, data.status)
+    formdata.name = ''
+    formdata.email=''
+    formdata.message=''
   } catch (error) {
     console.error("Network or parsing error: ", error);
   }
