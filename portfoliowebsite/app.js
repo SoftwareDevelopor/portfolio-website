@@ -31,6 +31,11 @@ if (experiences) {
 const form = document.getElementById("contactForm");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  let formdata={
+    name:event.target.name.value,
+    email:event.target.email.value,
+    message:event.target.message.value
+  }
 
   try {
     let response= await fetch("https://portfolio-website-alpha-seven-81.vercel.app/api/contact", {
@@ -38,7 +43,7 @@ form.addEventListener("submit", async (event) => {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(event.target)
+      body: JSON.stringify(formdata)
     })
     let data=await response.json()
     showToast(data.msg, data.status)
