@@ -2,7 +2,7 @@
 
 ## 🌐 Live Site
 
-"https://portfolio-resume-website-8bt4.onrender.com/"
+"https://portfoliowebsite-eosin-three.vercel.app/"
 
 ## 📝 Description
 
