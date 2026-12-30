@@ -5,7 +5,7 @@ if (downloadBtn) {
   downloadBtn.addEventListener("click", () => {
     var link = document.createElement("a");
     link.href = mypdfresume;
-    link.download = "Saurabh Kumar Resume.pdf";
+    link.download = "Saurabh_Kumar_Resume.pdf";
     link.click();
   });
 }
